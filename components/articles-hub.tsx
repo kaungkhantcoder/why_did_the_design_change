@@ -3,6 +3,7 @@
 import { ArrowRight, BookOpen, Clock3 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Article } from "../lib/articles";
+import { SHOW_REFERENCE_IMAGES } from "../lib/site-config";
 import { ArticleReader } from "./article-reader";
 import { ThemeToggle } from "./theme-toggle";
 import { DotGrid, SectionKicker, StatusDots, Wordmark } from "./ui";
@@ -130,20 +131,20 @@ function OverviewCard({
   return (
     <article className="group overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-soft">
       <button type="button" onClick={onOpen} className="block w-full text-left">
-        <div className="relative h-64 overflow-hidden bg-ink sm:h-80">
-          <img
+        <div className={`relative h-64 overflow-hidden sm:h-80 ${SHOW_REFERENCE_IMAGES ? "bg-ink" : "bg-mist"}`}>
+          {SHOW_REFERENCE_IMAGES && <img
             src={article.image}
             alt=""
             className={`h-full w-full object-cover opacity-90 grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0 ${article.id === "phone" ? "object-[28%_18%]" : "object-center"}`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+          />}
+          {SHOW_REFERENCE_IMAGES && <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />}
           <div className="absolute left-5 right-5 top-5 flex items-center justify-between">
             <span className="rounded-full bg-white/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[.12em] text-ink">
               {article.accent}
             </span>
             <StatusDots label="Available story" />
           </div>
-          <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
+          <div className={`absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 ${SHOW_REFERENCE_IMAGES ? "text-white" : "text-ink"}`}>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-white/60">
                 Essay 0{index + 1}

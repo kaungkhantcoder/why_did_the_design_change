@@ -25,6 +25,10 @@ html.dark .bg-white { background-color: #15171a !important; }
 html.dark .bg-paper { background-color: var(--paper) !important; }
 html.dark .bg-mist { background-color: var(--mist) !important; }
 html.dark .bg-\[\#eceff0\] { background-color: #1b1e22 !important; }
+html.dark [class*="bg-white"] { background-color: #15171a !important; }
+html.dark [class*="bg-mist"] { background-color: #1b1e22 !important; }
+html.dark [class*="bg-paper"] { background-color: rgba(15, 16, 18, .92) !important; }
+html.dark [class*="hover:bg-white"]:hover { background-color: #1b1e22 !important; }
 html.dark .text-ink { color: var(--ink) !important; }
 html.dark .text-slate { color: var(--slate) !important; }
 html.dark .border-line { border-color: var(--line) !important; }

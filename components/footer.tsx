@@ -33,23 +33,19 @@ export function Footer() {
           <span className="font-mono text-[10px] uppercase tracking-[.16em] text-ink">
             Elsewhere
           </span>
+          <span className="inline-flex items-center gap-2 text-slate/60">
+            Newsletter <span className="font-mono text-[9px] uppercase tracking-[.12em]">Soon</span>
+          </span>
+          <span className="inline-flex items-center gap-2 text-slate/60">
+            YouTube <span className="font-mono text-[9px] uppercase tracking-[.12em]">Soon</span>
+          </span>
           <a
-            href="#channels"
+            href="https://t.me/xplophile"
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center gap-1 hover:text-ink"
           >
-            Newsletter <ArrowUpRight size={13} />
-          </a>
-          <a
-            href="#channels"
-            className="inline-flex items-center gap-1 hover:text-ink"
-          >
-            YouTube <ArrowUpRight size={13} />
-          </a>
-          <a
-            href="#channels"
-            className="inline-flex items-center gap-1 hover:text-ink"
-          >
-            Community <ArrowUpRight size={13} />
+            Telegram <ArrowUpRight size={13} />
           </a>
         </div>
       </div>

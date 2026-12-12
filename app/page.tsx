@@ -13,6 +13,7 @@ import {
 import type { ReactNode } from "react";
 import { Header } from "../components/header";
 import { Footer } from "../components/footer";
+import { SHOW_REFERENCE_IMAGES } from "../lib/site-config";
 
 /* ---------- Shared tokens ---------- */
 const shadowCard =
@@ -180,10 +181,10 @@ export default function HomePage() {
                 body="A few ways to stay close to the work. No noise, just a signal when something is worth your attention."
               />
               <div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Channel icon={<Play size={20} />} title="Watch" label="YouTube" />
-                <Channel icon={<Radio size={20} />} title="Listen" label="Audio essays" />
-                <Channel icon={<Mail size={20} />} title="Receive" label="The monthly note" />
-                <Channel icon={<Sparkles size={20} />} title="Join" label="The community" />
+                <Channel icon={<Play size={20} />} title="Watch" label="YouTube" status="Soon" />
+                <Channel icon={<Radio size={20} />} title="Listen" label="Audio essays" status="Soon" />
+                <Channel icon={<Mail size={20} />} title="Receive" label="The monthly note" status="Soon" />
+                <Channel icon={<Sparkles size={20} />} title="Join" label="Telegram community" status="Join channel" href="https://t.me/xplophile" />
               </div>
             </div>
           </div>
@@ -354,16 +355,18 @@ function HeroPreview() {
           </div>
 
           <div className="grid gap-8 p-6 text-left md:grid-cols-[1.4fr_1fr] md:p-10">
-            <div className="relative overflow-hidden rounded-2xl bg-ink shadow-[0_20px_40px_-16px_rgba(16,24,40,.5)]">
-              <img
-                src="/reference/nothing-sg.png"
-                alt="Nothing-inspired design reference for the project"
-                className="h-[280px] w-full object-cover object-[50%_5%] opacity-90 grayscale transition-all duration-500 hover:grayscale-0 md:h-[340px]"
-              />
-              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-ink shadow-md backdrop-blur">
-                Why did the design change?
-              </span>
-            </div>
+            {SHOW_REFERENCE_IMAGES && (
+              <div className="relative overflow-hidden rounded-2xl bg-ink shadow-[0_20px_40px_-16px_rgba(16,24,40,.5)]">
+                <img
+                  src="/reference/nothing-sg.png"
+                  alt="Nothing-inspired design reference for the project"
+                  className="h-[280px] w-full object-cover object-[50%_5%] opacity-90 grayscale transition-all duration-500 hover:grayscale-0 md:h-[340px]"
+                />
+                <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-ink shadow-md backdrop-blur">
+                  Why did the design change?
+                </span>
+              </div>
+            )}
 
             <div className="flex flex-col justify-center">
               <span className="w-fit rounded-full bg-signal/10 px-3 py-1 text-xs font-semibold text-signal">
@@ -406,21 +409,36 @@ function Channel({
   icon,
   title,
   label,
+  status,
+  href,
 }: {
   icon: ReactNode;
   title: string;
   label: string;
+  status: string;
+  href?: string;
 }) {
-  return (
-    <a
-      href="#"
-      className="group rounded-2xl bg-gradient-to-b from-white/[.09] to-white/[.03] p-6 text-center shadow-[0_1px_0_rgba(255,255,255,.12)_inset,0_16px_32px_-12px_rgba(0,0,0,.5)] ring-1 ring-white/10 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:ring-white/25"
-    >
+  const className = "group rounded-2xl bg-gradient-to-b from-white/[.09] to-white/[.03] p-6 text-center shadow-[0_1px_0_rgba(255,255,255,.12)_inset,0_16px_32px_-12px_rgba(0,0,0,.5)] ring-1 ring-white/10 backdrop-blur transition-all duration-300";
+  const content = (
+    <>
       <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white shadow-[0_1px_0_rgba(255,255,255,.15)_inset] transition-colors group-hover:bg-signal">
         {icon}
       </span>
       <span className="mt-5 block text-lg font-semibold text-white">{title}</span>
       <span className="mt-1 block text-sm text-white/50">{label}</span>
+      <span className={`mt-4 inline-flex rounded-full px-2.5 py-1 font-mono text-[9px] uppercase tracking-[.12em] ${href ? "bg-signal/15 text-signal" : "bg-white/10 text-white/45"}`}>
+        {status}
+      </span>
+    </>
+  );
+
+  return href ? (
+    <a href={href} target="_blank" rel="noreferrer" className={`${className} hover:-translate-y-1 hover:ring-white/25`}>
+      {content}
     </a>
+  ) : (
+    <div className={`${className} cursor-default opacity-80`} aria-label={`${label}, coming soon`}>
+      {content}
+    </div>
   );
 }

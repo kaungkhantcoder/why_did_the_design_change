@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, Clock3, Maximize2 } from "lucide-react";
 import type { Article, ContentSection } from "../lib/articles";
+import { SHOW_REFERENCE_IMAGES } from "../lib/site-config";
 import {
   ArrowLink,
   DotGrid,
@@ -228,6 +229,7 @@ function SectionRenderer({
         <h2 className="border-b border-line pb-5 text-3xl font-medium tracking-[-.045em] sm:text-4xl">
           {section.title}
         </h2>
+        <ReferenceGrid sectionId={section.id} />
         <div className="mt-7 space-y-5 text-[16px] text-slate">
           <TextBlocks section={section} />
         </div>
@@ -280,6 +282,7 @@ function TimelineSection({
         <h2 className="text-3xl font-medium tracking-[-.045em] sm:text-4xl">
           {section.title}
         </h2>
+        <ReferenceGrid sectionId={section.id} />
         {section.paragraphs[0] && (
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate">
             {section.paragraphs[0]}
@@ -324,6 +327,7 @@ function DesignChangeSection({
         <h2 className="border-b border-line pb-5 text-3xl font-medium tracking-[-.045em] sm:text-4xl">
           {section.title}
         </h2>
+        <ReferenceGrid sectionId={section.id} />
         <div className="mt-7 space-y-5 text-[16px] text-slate">
           {section.paragraphs.map((paragraph, index) => (
             <p key={index} className="mm">
@@ -343,6 +347,7 @@ function DesignChangeSection({
                 </span>
                 <h3 className="font-semibold text-ink">{item.title}</h3>
               </div>
+              <ReferenceGrid sectionId={item.id} />
               <div className="mt-4 space-y-3 text-sm text-slate">
                 <TextBlocks section={item} />
               </div>
@@ -370,6 +375,7 @@ function BenefitsSection({
         <h2 className="border-b border-line pb-5 text-3xl font-medium tracking-[-.045em] sm:text-4xl">
           {section.title}
         </h2>
+        <ReferenceGrid sectionId={section.id} />
         <div className="mt-7 space-y-3">
           {section.paragraphs.slice(0, 1).map((paragraph) => (
             <p key={paragraph} className="mm mb-6 text-[16px] text-slate">
@@ -416,6 +422,7 @@ function TradeoffsSection({
         <h2 className="border-b border-line pb-5 text-3xl font-medium tracking-[-.045em] sm:text-4xl">
           {section.title}
         </h2>
+        <ReferenceGrid sectionId={section.id} />
         <div className="mt-7 space-y-5 text-[16px] text-slate">
           <TextBlocks section={section} />
         </div>
@@ -424,7 +431,39 @@ function TradeoffsSection({
   );
 }
 
+function ReferenceGrid({ sectionId }: { sectionId: string }) {
+  if (!SHOW_REFERENCE_IMAGES) return null;
+
+  const images = [
+    { src: "/reference/Keys2TouchA2.png", label: "Interface study", position: "object-[28%_18%]" },
+    { src: "/reference/nothing-sg.png", label: "Visual system", position: "object-[50%_5%]" },
+    { src: "/reference/webdesign.jpg", label: "Reference frame", position: "object-center" },
+  ];
+
+  return (
+    <div className="mt-7 grid grid-cols-2 gap-2 overflow-hidden rounded-xl border border-line bg-mist p-2 sm:grid-cols-3">
+      {images.map((image, index) => (
+        <figure
+          key={`${sectionId}-${image.label}`}
+          className={`group relative overflow-hidden rounded-lg bg-ink ${index === 0 ? "col-span-2 h-40 sm:col-span-1 sm:row-span-2 sm:h-[196px]" : "h-20 sm:h-[94px]"}`}
+        >
+          <img
+            src={image.src}
+            alt=""
+            className={`h-full w-full object-cover ${image.position} opacity-85 grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0`}
+          />
+          <figcaption className="absolute inset-x-2 bottom-2 inline-flex w-fit rounded-full bg-black/65 px-2 py-1 font-mono text-[9px] uppercase tracking-[.1em] text-white">
+            {image.label}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function EvidenceStrip() {
+  if (!SHOW_REFERENCE_IMAGES) return null;
+
   return (
     <div className="mt-10 overflow-hidden rounded-xl border border-line bg-mist">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
